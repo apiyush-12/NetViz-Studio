@@ -31,6 +31,7 @@ import { IcmpVisualizer } from "@/components/protocols/icmp/icmp-visualizer";
 import { RipVisualizer } from "@/components/protocols/rip/rip-visualizer";
 import { IsisVisualizer } from "@/components/protocols/isis/isis-visualizer";
 import { TlsVisualizer } from "@/components/protocols/tls/tls-visualizer";
+import { QuicVisualizer } from "@/components/protocols/quic/quic-visualizer";
 
 function ProtocolDetailContent() {
   const params = useParams();
@@ -126,6 +127,10 @@ function ProtocolDetailContent() {
 
   if (protocolId === "tls") {
     return <TlsVisualizer />;
+  }
+
+  if (protocolId === "quic") {
+    return <QuicVisualizer />;
   }
 
   return (

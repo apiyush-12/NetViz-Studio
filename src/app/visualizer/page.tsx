@@ -28,6 +28,7 @@ import { IcmpVisualizer } from "@/components/protocols/icmp/icmp-visualizer";
 import { RipVisualizer } from "@/components/protocols/rip/rip-visualizer";
 import { IsisVisualizer } from "@/components/protocols/isis/isis-visualizer";
 import { TlsVisualizer } from "@/components/protocols/tls/tls-visualizer";
+import { QuicVisualizer } from "@/components/protocols/quic/quic-visualizer";
 
 function VisualizerContent() {
   const searchParams = useSearchParams();
@@ -293,6 +294,23 @@ function VisualizerContent() {
           </div>
         </div>
         <TlsVisualizer />
+      </div>
+    );
+  }
+
+  if (protocolId === "quic") {
+    return (
+      <div className="flex flex-col h-full">
+        <div className="p-3 border-b border-border space-y-3">
+          <div className="w-48">
+            <label className="text-xs text-muted-foreground mb-1 block">Protocol</label>
+            <ProtocolSelector
+              value={protocolId ?? "quic"}
+              onChange={(id) => loadProtocol(id)}
+            />
+          </div>
+        </div>
+        <QuicVisualizer />
       </div>
     );
   }

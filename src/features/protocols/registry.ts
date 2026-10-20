@@ -17,10 +17,9 @@ import { icmpModule } from "./icmp/icmp.module";
 import { ripModule } from "./rip/rip.module";
 import { isisModule } from "./isis/isis.module";
 import { tlsModule } from "./tls/tls.module";
+import { quicModule } from "./quic/quic.module";
 
-const plannedProtocols: Omit<ProtocolModule, "generateSimulation" | "configurationSchema" | "defaultConfiguration" | "defaultTopology" | "packetFields" | "explanationSections">[] = [
-  { id: "quic", name: "QUIC", category: "transport", layer: "Transport (Layer 4)", summary: "Quick UDP Internet Connections.", status: "planned", learningObjectives: [], simplificationNotes: [] },
-];
+const plannedProtocols: Omit<ProtocolModule, "generateSimulation" | "configurationSchema" | "defaultConfiguration" | "defaultTopology" | "packetFields" | "explanationSections">[] = [];
 
 function createPlaceholderModule(
   meta: (typeof plannedProtocols)[0]
@@ -55,6 +54,7 @@ const implementedModules: ProtocolModule[] = [
   ripModule,
   isisModule,
   tlsModule,
+  quicModule,
 ];
 
 const placeholderModules: ProtocolModule[] = plannedProtocols.map(createPlaceholderModule);
