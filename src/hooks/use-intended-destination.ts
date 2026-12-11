@@ -10,7 +10,7 @@ const STORAGE_KEY = "netviz_intended_destination_v1";
  * ("//host") and backslash ("/\host") variants that browsers normalise to an
  * external origin, preventing open redirects.
  */
-function isSafeInternalPath(pathname: unknown): pathname is string {
+export function isSafeInternalPath(pathname: unknown): pathname is string {
   return typeof pathname === "string" && /^\/(?![/\\])/.test(pathname);
 }
 

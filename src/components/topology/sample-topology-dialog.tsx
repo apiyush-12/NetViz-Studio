@@ -1,13 +1,16 @@
 "use client";
 
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { SAMPLE_TOPOLOGIES } from "@/data/sample-topologies";
 import { Button } from "@/components/ui";
 import { BookOpen, X, ArrowRight } from "lucide-react";
 
 export function SampleTopologyDialog() {
-  const { isSampleDialogOpen, setSampleDialogOpen, loadSampleTopology } = useTopologyStore();
+  const { isSampleDialogOpen, setSampleDialogOpen, loadSampleTopology } = useTopologyStore(
+    useShallow((s) => ({ isSampleDialogOpen: s.isSampleDialogOpen, setSampleDialogOpen: s.setSampleDialogOpen, loadSampleTopology: s.loadSampleTopology })),
+  );
 
   if (!isSampleDialogOpen) return null;
 

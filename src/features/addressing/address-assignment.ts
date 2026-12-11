@@ -1,17 +1,5 @@
 import { NetworkTopology, NetworkNode } from "@/features/topology/topology-types";
-
-function ipToLong(ip: string): number {
-  return ip.split(".").reduce((acc, octet) => (acc << 8) + parseInt(octet, 10), 0) >>> 0;
-}
-
-function longToIp(long: number): string {
-  return [
-    (long >>> 24) & 255,
-    (long >>> 16) & 255,
-    (long >>> 8) & 255,
-    long & 255,
-  ].join(".");
-}
+import { ipToLong, longToIp } from "@/lib/ipv4";
 
 export interface SubnetAssignmentResult {
   updatedTopology: NetworkTopology;

@@ -1,8 +1,5 @@
 import { RoutingTableEntry } from "@/features/topology/topology-types";
-
-function ipToLong(ip: string): number {
-  return ip.split(".").reduce((acc, octet) => (acc << 8) + parseInt(octet, 10), 0) >>> 0;
-}
+import { ipToLong, prefixToMask } from "@/lib/ipv4";
 
 export interface LpmMatchResult {
   selectedRoute: RoutingTableEntry | null;
@@ -27,9 +24,9 @@ export function findLongestPrefixMatch(
     }
 
     const routeLong = ipToLong(route.destinationPrefix);
-    const mask = route.prefixLength === 0 ? 0 : ((0xffffffff << (32 - route.prefixLength)) >>> 0);
+    const mask = prefixToMask(route.prefixLength);
 
-    if ((destLong & mask) === (routeLong & mask)) {
+    if (((destLong & mask) >>> 0) === ((routeLong & mask) >>> 0)) {
       matches.push({ route, prefixLength: route.prefixLength, ad: route.administrativeDistance, metric: route.metric });
     }
   }

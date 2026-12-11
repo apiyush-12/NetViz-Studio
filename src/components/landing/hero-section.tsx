@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Sparkles, ArrowRight, ShieldCheck, Play, CheckCircle2, LayoutDashboard, BookOpen } from "lucide-react";
 import { useSafeUser, SafeSignInButton } from "@/components/auth/safe-auth";
+import { isSafeInternalPath, useIntendedDestination } from "@/hooks/use-intended-destination";
 import { Button } from "@/components/ui";
 import { HeroNetworkDemo } from "./hero-network-demo";
 import { HeroBackgroundVisuals } from "./hero-background-visuals";
@@ -12,13 +13,26 @@ import { HeroBackgroundVisuals } from "./hero-background-visuals";
 export function HeroSection() {
   const { isLoaded, isSignedIn } = useSafeUser();
   const router = useRouter();
+  const { getIntendedDestination, clearIntendedDestination } = useIntendedDestination();
 
-  // Auto-redirect already authenticated users away from the landing page
+  // Send authenticated users on to where they were heading: the `redirect_url`
+  // set by middleware/AuthGuard, then a destination saved by a landing CTA,
+  // otherwise the dashboard. All candidates are validated as internal paths.
   useEffect(() => {
-    if (isLoaded && isSignedIn) {
-      router.replace("/dashboard");
-    }
-  }, [isLoaded, isSignedIn, router]);
+    if (!isLoaded || !isSignedIn) return;
+
+    const fromQuery = new URLSearchParams(window.location.search).get("redirect_url");
+    const saved = getIntendedDestination();
+    clearIntendedDestination();
+
+    const destination = isSafeInternalPath(fromQuery)
+      ? fromQuery
+      : saved
+        ? `${saved.pathname}${saved.search ?? ""}`
+        : "/dashboard";
+
+    router.replace(destination);
+  }, [isLoaded, isSignedIn, router, getIntendedDestination, clearIntendedDestination]);
 
   return (
     <section className="relative pt-8 pb-16 md:pt-16 md:pb-24 overflow-hidden">

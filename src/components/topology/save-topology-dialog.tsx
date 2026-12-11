@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { serializeTopology } from "@/features/topology/topology-serializer";
 import { downloadTextFile } from "@/lib/export-utils";
@@ -8,17 +10,18 @@ import { Button, Label } from "@/components/ui";
 import { FileDown, X, Copy, Check } from "lucide-react";
 
 export function SaveTopologyDialog() {
-  const { isSaveDialogOpen, setSaveDialogOpen, topology } = useTopologyStore();
-  const [copied, setCopied] = useState(false);
+  const { isSaveDialogOpen, setSaveDialogOpen, topology } = useTopologyStore(
+    useShallow((s) => ({ isSaveDialogOpen: s.isSaveDialogOpen, setSaveDialogOpen: s.setSaveDialogOpen, topology: s.topology })),
+  );
+  const { copiedKey, copy } = useCopyToClipboard();
+  const copied = copiedKey !== null;
 
   if (!isSaveDialogOpen) return null;
 
   const jsonStr = serializeTopology(topology);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(jsonStr);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    copy(jsonStr);
   };
 
   const handleDownload = () => {

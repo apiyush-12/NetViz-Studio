@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { deserializeTopology } from "@/features/topology/topology-serializer";
 import { Button, Label } from "@/components/ui";
 import { FolderOpen, X, AlertCircle } from "lucide-react";
 
 export function ImportTopologyDialog() {
-  const { isImportDialogOpen, setImportDialogOpen, loadTopology } = useTopologyStore();
+  const { isImportDialogOpen, setImportDialogOpen, loadTopology } = useTopologyStore(
+    useShallow((s) => ({ isImportDialogOpen: s.isImportDialogOpen, setImportDialogOpen: s.setImportDialogOpen, loadTopology: s.loadTopology })),
+  );
   const [jsonInput, setJsonInput] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Clock, Layers, CheckCircle2, AlertTriangle, AlertCircle, Info, ThumbsUp, ThumbsDown, BookOpen } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, Badge } from "@/components/ui";
-import type { LearningTopic } from "@/data/learning-content";
+import type { LearningTopic, LearningTopicSummary } from "@/data/learning-content";
 import { cn } from "@/lib/utils";
 
 const categoryLabels: Record<LearningTopic["category"], string> = {
@@ -22,7 +22,7 @@ const categoryColors: Record<LearningTopic["category"], string> = {
   security: "text-rose-400 border-rose-500/30 bg-rose-500/10",
 };
 
-export function TopicCard({ topic }: { topic: LearningTopic }) {
+export function TopicCard({ topic }: { topic: LearningTopicSummary }) {
   return (
     <Link href={`/learn/${topic.id}`} className="group block h-full">
       <Card className="h-full flex flex-col justify-between transition-all border-border bg-card/80 hover:border-primary/50 hover:shadow-md">
@@ -48,7 +48,7 @@ export function TopicCard({ topic }: { topic: LearningTopic }) {
 
           <div className="pt-3 border-t border-border/50 flex items-center justify-between">
             <span className="text-[11px] text-muted-foreground font-mono">
-              {topic.sections.length} Topic Sections
+              {topic.sectionCount} Topic Sections
             </span>
             <span className="inline-flex items-center gap-1 text-xs text-primary font-medium group-hover:translate-x-0.5 transition-transform">
               Read guide <ArrowRight className="h-3.5 w-3.5" />

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import {
   KeyRound,
   Lock,
@@ -30,13 +31,11 @@ export function TlsKeyScheduleView({
   version = "TLS 1.3",
 }: TlsKeyScheduleViewProps) {
   const [activeTab, setActiveTab] = useState<string>("graph");
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { copiedKey, copy } = useCopyToClipboard(1800);
 
   const handleCopy = (label: string, value?: string) => {
     if (!value) return;
-    navigator.clipboard.writeText(value);
-    setCopiedKey(label);
-    setTimeout(() => setCopiedKey(null), 1800);
+    copy(value, label);
   };
 
   const isTls13 = version === "TLS 1.3";

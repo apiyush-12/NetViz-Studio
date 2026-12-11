@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { Button, Slider } from "@/components/ui";
 import { EventConsole } from "./event-console";
@@ -30,14 +31,18 @@ export function SimulationPanel() {
     setSpeed,
     clearSimulation,
     setTrafficSenderOpen,
-  } = useTopologyStore();
+  } = useTopologyStore(
+    useShallow((s) => ({ mode: s.mode, simulationEvents: s.simulationEvents, activePackets: s.activePackets, currentStepIndex: s.currentStepIndex, isPlaying: s.isPlaying, simulationSpeed: s.simulationSpeed, setStepIndex: s.setStepIndex, nextStep: s.nextStep, prevStep: s.prevStep, togglePlayPause: s.togglePlayPause, setSpeed: s.setSpeed, clearSimulation: s.clearSimulation, setTrafficSenderOpen: s.setTrafficSenderOpen })),
+  );
 
   useEffect(() => {
     if (!isPlaying || simulationEvents.length === 0) return;
 
     const intervalMs = Math.max(200, 1000 / simulationSpeed);
+    // Read the step index at tick time so the interval isn't torn down and recreated on every step.
     const timer = setInterval(() => {
-      if (currentStepIndex < simulationEvents.length - 1) {
+      const { currentStepIndex: step, simulationEvents: events } = useTopologyStore.getState();
+      if (step < events.length - 1) {
         nextStep();
       } else {
         togglePlayPause();
@@ -45,7 +50,7 @@ export function SimulationPanel() {
     }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [isPlaying, currentStepIndex, simulationEvents.length, simulationSpeed, nextStep, togglePlayPause]);
+  }, [isPlaying, simulationEvents.length, simulationSpeed, nextStep, togglePlayPause]);
 
   if (mode !== "simulation") return null;
 

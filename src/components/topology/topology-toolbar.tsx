@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { injectFailure } from "@/features/topology/topology-actions";
 import { Button, Badge } from "@/components/ui";
@@ -36,7 +37,9 @@ export function TopologyToolbar() {
     setTrafficSenderOpen,
     setValidationDrawerOpen,
     resetTopology,
-  } = useTopologyStore();
+  } = useTopologyStore(
+    useShallow((s) => ({ mode: s.mode, setMode: s.setMode, validationIssues: s.validationIssues, runValidation: s.runValidation, autoAssignIps: s.autoAssignIps, undo: s.undo, redo: s.redo, canUndo: s.canUndo, canRedo: s.canRedo, setSampleDialogOpen: s.setSampleDialogOpen, setSaveDialogOpen: s.setSaveDialogOpen, setImportDialogOpen: s.setImportDialogOpen, setTrafficSenderOpen: s.setTrafficSenderOpen, setValidationDrawerOpen: s.setValidationDrawerOpen, resetTopology: s.resetTopology })),
+  );
 
   const criticalCount = validationIssues.filter((i) => i.severity === "critical" || i.severity === "error").length;
   const warningCount = validationIssues.filter((i) => i.severity === "warning").length;

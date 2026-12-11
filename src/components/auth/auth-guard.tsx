@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useSafeUser } from "@/components/auth/safe-auth";
 import { isClerkConfigured } from "@/components/auth/clerk-auth-provider";
 import { Network, Lock, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui";
 import Link from "next/link";
 
 interface AuthGuardProps {
@@ -31,7 +30,9 @@ export function AuthGuard({ children }: AuthGuardProps) {
   // isClerkConfigured is a module-level constant — excluded from deps intentionally
   useEffect(() => {
     if (isClerkConfigured && isLoaded && !isSignedIn) {
-      router.replace("/");
+      // Preserve the destination so the landing page can return the user here after sign-in.
+      const target = window.location.pathname + window.location.search;
+      router.replace(`/?redirect_url=${encodeURIComponent(target)}`);
     }
   }, [isLoaded, isSignedIn, router]);
 
@@ -82,10 +83,11 @@ export function AuthGuard({ children }: AuthGuardProps) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Link href="/">
-              <Button className="w-full gap-2 text-xs font-bold">
-                <Sparkles className="h-4 w-4" /> Back to Landing Page
-              </Button>
+            <Link
+              href="/"
+              className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              <Sparkles className="h-4 w-4" aria-hidden /> Back to landing page
             </Link>
             <a
               href="https://clerk.com/docs"

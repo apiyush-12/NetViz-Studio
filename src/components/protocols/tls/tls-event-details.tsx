@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import {
   GraduationCap,
   BookOpen,
@@ -20,7 +21,8 @@ interface TlsEventDetailsProps {
 
 export function TlsEventDetails({ stepState }: TlsEventDetailsProps) {
   const [pedagogyTrack, setPedagogyTrack] = useState<string>("beginner");
-  const [copiedLog, setCopiedLog] = useState<boolean>(false);
+  const { copiedKey, copy } = useCopyToClipboard(1800);
+  const copiedLog = copiedKey !== null;
 
   if (!stepState) {
     return (
@@ -37,9 +39,7 @@ export function TlsEventDetails({ stepState }: TlsEventDetailsProps) {
   const handleCopyLogs = () => {
     if (!cliOutputs || cliOutputs.length === 0) return;
     const text = cliOutputs.map((c) => c.text).join("\n");
-    navigator.clipboard.writeText(text);
-    setCopiedLog(true);
-    setTimeout(() => setCopiedLog(false), 1800);
+    copy(text);
   };
 
   return (

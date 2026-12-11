@@ -5,11 +5,10 @@ import type {
   ArpOpCode,
 } from "./arp.types";
 
-export function ipToNumber(ip: string): number {
-  return ip
-    .split(".")
-    .reduce((acc, octet) => (acc << 8) + parseInt(octet, 10), 0) >>> 0;
-}
+import { ipToLong } from "@/lib/ipv4";
+
+/** @deprecated alias kept for existing imports — use `ipToLong` from `@/lib/ipv4`. */
+export const ipToNumber = ipToLong;
 
 export function isSameSubnet(ip1: string, ip2: string, mask: string = "255.255.255.0"): boolean {
   try {
