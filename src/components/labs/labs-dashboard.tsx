@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { labRegistry } from "@/features/labs/lab-registry";
-import { loadAllLabProgress } from "@/features/labs/lab-persistence";
+import { useAllLabProgress } from "@/hooks/use-lab-progress";
 import { LabCard } from "./lab-card";
 import { LearningPathCard } from "./learning-path-card";
 import { ProgressSummary } from "./progress-summary";
@@ -17,7 +17,7 @@ export function LabsDashboard() {
 
   const allLabs = labRegistry.getAllLabs();
   const learningPaths = labRegistry.getLearningPaths();
-  const allProgress = loadAllLabProgress();
+  const allProgress = useAllLabProgress();
 
   const filteredLabs = allLabs.filter((lab) => {
     const matchesSearch =

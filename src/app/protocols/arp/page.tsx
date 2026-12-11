@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { ArpVisualizer } from "@/components/protocols/arp/arp-visualizer";
 
 export const metadata: Metadata = {
-  title: "ARP Visualizer | Network Simulation Studio",
+  title: "ARP Visualizer",
   description:
     "Interactive simulation of Address Resolution Protocol (RFC 826, RFC 5227), 28-byte packet decoder, broadcast flooding, unicast replies, Gratuitous ARP, Proxy ARP, and Dynamic ARP Inspection (DAI).",
 };

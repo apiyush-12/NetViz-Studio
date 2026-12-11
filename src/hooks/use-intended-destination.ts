@@ -5,12 +5,21 @@ import { IntendedDestination } from "@/features/landing/landing-types";
 
 const STORAGE_KEY = "netviz_intended_destination_v1";
 
+/**
+ * Only same-origin relative paths are allowed. Rejects protocol-relative
+ * ("//host") and backslash ("/\host") variants that browsers normalise to an
+ * external origin, preventing open redirects.
+ */
+function isSafeInternalPath(pathname: unknown): pathname is string {
+  return typeof pathname === "string" && /^\/(?![/\\])/.test(pathname);
+}
+
 export function useIntendedDestination() {
   const saveIntendedDestination = useCallback((destination: IntendedDestination) => {
     if (typeof window === "undefined") return;
 
     // Safety check: Only allow internal relative paths
-    if (destination.pathname.startsWith("/") && !destination.pathname.startsWith("//")) {
+    if (isSafeInternalPath(destination.pathname)) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(destination));
       } catch (err) {
@@ -28,7 +37,7 @@ export function useIntendedDestination() {
 
       const parsed: IntendedDestination = JSON.parse(stored);
       // Validate relative path
-      if (parsed.pathname && parsed.pathname.startsWith("/") && !parsed.pathname.startsWith("//")) {
+      if (isSafeInternalPath(parsed?.pathname)) {
         return parsed;
       }
     } catch (err) {

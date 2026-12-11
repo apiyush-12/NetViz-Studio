@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { AppHeader } from "@/components/layout/app-sidebar";
 import { ProtocolCard } from "@/components/protocols/protocol-card";
 import { getAllProtocols } from "@/features/protocols/registry";
 import { PROTOCOL_CATEGORIES } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: "Protocol Library",
+  description: "Browse interactive visualizers for networking protocols across every layer.",
+};
 
 export default function ProtocolsPage() {
   const protocols = getAllProtocols();

@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { NatVisualizer } from "@/components/protocols/nat/nat-visualizer";
 
 export const metadata: Metadata = {
-  title: "NAT / PAT Visualizer | Network Simulation Studio",
+  title: "NAT / PAT Visualizer",
   description: "Interactive simulation of Network Address Translation (NAT/PAT), stateful translation tables, IPv4 header rewriting, and port forwarding.",
 };
 

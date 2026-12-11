@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { IsisVisualizer } from "@/components/protocols/isis/isis-visualizer";
 
 export const metadata: Metadata = {
-  title: "IS-IS Visualizer | Network Simulation Studio",
+  title: "IS-IS Visualizer",
   description:
     "Interactive simulation of Intermediate System to Intermediate System (ISO/IEC 10589 / RFC 1195 / RFC 5305 / RFC 5308 / RFC 2966), Two-Level Hierarchy, DIS Election, TLV Tree Decoder, Route Leaking, and Overload Bit.",
 };

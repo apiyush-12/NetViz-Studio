@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { IcmpVisualizer } from "@/components/protocols/icmp/icmp-visualizer";
 
 export const metadata: Metadata = {
-  title: "ICMP Visualizer | Network Simulation Studio",
+  title: "ICMP Visualizer",
   description:
     "Interactive simulation of Internet Control Message Protocol (RFC 792 / RFC 1191), Ping Echo Request/Reply, Traceroute TTL Exceeded, Path MTU Discovery (PMTUD), and Destination Unreachable.",
 };

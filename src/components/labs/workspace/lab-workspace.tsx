@@ -21,8 +21,12 @@ interface LabWorkspaceProps {
 }
 
 export function LabWorkspace({ labId }: LabWorkspaceProps) {
-  const { startOrResumeLab, currentLab } = useLabStore();
-  const { selectedNodeId, setTrafficSenderOpen } = useTopologyStore();
+  // Atomic selectors: this component hosts the canvas and panels, so it must not
+  // re-render on every timer tick or unrelated store update.
+  const startOrResumeLab = useLabStore((s) => s.startOrResumeLab);
+  const currentLab = useLabStore((s) => s.currentLab);
+  const selectedNodeId = useTopologyStore((s) => s.selectedNodeId);
+  const setTrafficSenderOpen = useTopologyStore((s) => s.setTrafficSenderOpen);
   const [bottomTab, setBottomTab] = useState<"simulation" | "terminal">("terminal");
 
   useEffect(() => {

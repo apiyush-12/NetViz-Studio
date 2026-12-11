@@ -3,7 +3,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { DhcpVisualizer } from "@/components/protocols/dhcp/dhcp-visualizer";
 
 export const metadata: Metadata = {
-  title: "DHCP Visualizer | Network Simulation Studio",
+  title: "DHCP Visualizer",
   description: "Interactive simulation of DHCP DORA handshake, 8-state client FSM, lease renewal, and address pool allocation.",
 };
 

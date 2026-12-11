@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { BgpVisualizer } from "@/components/protocols/bgp/bgp-visualizer";
 
 export const metadata: Metadata = {
-  title: "BGP Visualizer | Network Simulation Studio",
+  title: "BGP Visualizer",
   description: "Interactive simulation of Border Gateway Protocol autonomous systems, path attributes, best-path selection algorithm, and route filtering.",
 };
 

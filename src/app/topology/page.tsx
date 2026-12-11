@@ -1,7 +1,7 @@
 import { TopologyWorkspace } from "@/components/topology/topology-workspace";
 
 export const metadata = {
-  title: "Network Topology Lab | Network Visualization Platform",
+  title: "Network Topology Lab",
   description: "Design, configure, validate, and simulate computer networks visually.",
 };
 

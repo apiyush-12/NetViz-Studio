@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, BookOpen, Sparkles, CheckCircle2 } from "lucide-react";
@@ -21,6 +22,17 @@ import { getLearningTopic, learningTopics } from "@/data/learning-content";
 
 export function generateStaticParams() {
   return learningTopics.map((t) => ({ topicId: t.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ topicId: string }>;
+}): Promise<Metadata> {
+  const { topicId } = await params;
+  const topic = getLearningTopic(topicId);
+  if (!topic) return { title: "Topic not found" };
+  return { title: topic.title, description: topic.subtitle };
 }
 
 export default async function LearnTopicPage({

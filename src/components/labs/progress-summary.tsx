@@ -3,11 +3,11 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui";
 import { Award, CheckCircle2, Clock, Zap } from "lucide-react";
-import { loadAllLabProgress } from "@/features/labs/lab-persistence";
+import { useAllLabProgress } from "@/hooks/use-lab-progress";
 import { labRegistry } from "@/features/labs/lab-registry";
 
 export function ProgressSummary() {
-  const allProgress = loadAllLabProgress();
+  const allProgress = useAllLabProgress();
   const allLabs = labRegistry.getAllLabs();
 
   const totalLabs = allLabs.length;

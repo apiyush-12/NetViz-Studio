@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { TlsVisualizer } from "@/components/protocols/tls/tls-visualizer";
 
 export const metadata: Metadata = {
-  title: "TLS Visualizer | Network Simulation Studio",
+  title: "TLS Visualizer",
   description:
     "Interactive simulation of Transport Layer Security (RFC 8446 TLS 1.3 / RFC 5246 TLS 1.2), 1-RTT Handshake, 0-RTT Early Data Resumption, Mutual TLS (mTLS), X.509 PKI Chain Validation, and HKDF Cryptographic Key Schedule.",
 };

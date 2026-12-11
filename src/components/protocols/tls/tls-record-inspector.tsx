@@ -4,10 +4,7 @@ import React, { useState } from "react";
 import {
   Layers,
   Shield,
-  Key,
-  Globe,
   Tag,
-  Hash,
   ChevronRight,
   ChevronDown,
   Lock,

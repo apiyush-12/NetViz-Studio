@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { serializeTopology } from "@/features/topology/topology-serializer";
+import { downloadTextFile } from "@/lib/export-utils";
 import { Button, Label } from "@/components/ui";
 import { FileDown, X, Copy, Check } from "lucide-react";
 
@@ -21,13 +22,7 @@ export function SaveTopologyDialog() {
   };
 
   const handleDownload = () => {
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${topology.name.toLowerCase().replace(/\s+/g, "-")}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadTextFile(jsonStr, `${topology.name.toLowerCase().replace(/\s+/g, "-")}.json`, "application/json");
   };
 
   return (

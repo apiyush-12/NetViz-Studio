@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { HttpVisualizer } from "@/components/protocols/http/http-visualizer";
 
 export const metadata: Metadata = {
-  title: "HTTP / HTTPS Visualizer | Network Simulation Studio",
+  title: "HTTP / HTTPS Visualizer",
   description: "Interactive simulation of HTTP/1.1 vs HTTP/2 multiplexing, 1-RTT TLS 1.3 cryptographic handshakes, and application layer request/response transactions.",
 };
 

@@ -13,22 +13,26 @@ import { ProtocolSelector, ProtocolConfigForm } from "@/components/protocols/pro
 import { useSimulationStore } from "@/features/simulation/simulation-store";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { Tabs } from "@/components/ui";
-import { OspfVisualizer } from "@/components/protocols/ospf/ospf-visualizer";
-import { BgpVisualizer } from "@/components/protocols/bgp/bgp-visualizer";
-import { DhcpVisualizer } from "@/components/protocols/dhcp/dhcp-visualizer";
-import { DnsVisualizer } from "@/components/protocols/dns/dns-visualizer";
-import { NatVisualizer } from "@/components/protocols/nat/nat-visualizer";
-import { Ipv4Visualizer } from "@/components/protocols/ipv4/ipv4-visualizer";
-import { Ipv6Visualizer } from "@/components/protocols/ipv6/ipv6-visualizer";
-import { StpVisualizer } from "@/components/protocols/stp/stp-visualizer";
-import { ArpVisualizer } from "@/components/protocols/arp/arp-visualizer";
-import { VlanVisualizer } from "@/components/protocols/vlan/vlan-visualizer";
-import { MplsVisualizer } from "@/components/protocols/mpls/mpls-visualizer";
-import { IcmpVisualizer } from "@/components/protocols/icmp/icmp-visualizer";
-import { RipVisualizer } from "@/components/protocols/rip/rip-visualizer";
-import { IsisVisualizer } from "@/components/protocols/isis/isis-visualizer";
-import { TlsVisualizer } from "@/components/protocols/tls/tls-visualizer";
-import { QuicVisualizer } from "@/components/protocols/quic/quic-visualizer";
+import dynamic from "next/dynamic";
+
+// Each protocol visualizer is code-split: only the selected one is downloaded.
+const loading = () => <div className="p-6 text-sm text-muted-foreground">Loading visualizer…</div>;
+const OspfVisualizer = dynamic(() => import("@/components/protocols/ospf/ospf-visualizer").then((m) => m.OspfVisualizer), { loading });
+const BgpVisualizer = dynamic(() => import("@/components/protocols/bgp/bgp-visualizer").then((m) => m.BgpVisualizer), { loading });
+const DhcpVisualizer = dynamic(() => import("@/components/protocols/dhcp/dhcp-visualizer").then((m) => m.DhcpVisualizer), { loading });
+const DnsVisualizer = dynamic(() => import("@/components/protocols/dns/dns-visualizer").then((m) => m.DnsVisualizer), { loading });
+const NatVisualizer = dynamic(() => import("@/components/protocols/nat/nat-visualizer").then((m) => m.NatVisualizer), { loading });
+const Ipv4Visualizer = dynamic(() => import("@/components/protocols/ipv4/ipv4-visualizer").then((m) => m.Ipv4Visualizer), { loading });
+const Ipv6Visualizer = dynamic(() => import("@/components/protocols/ipv6/ipv6-visualizer").then((m) => m.Ipv6Visualizer), { loading });
+const StpVisualizer = dynamic(() => import("@/components/protocols/stp/stp-visualizer").then((m) => m.StpVisualizer), { loading });
+const ArpVisualizer = dynamic(() => import("@/components/protocols/arp/arp-visualizer").then((m) => m.ArpVisualizer), { loading });
+const VlanVisualizer = dynamic(() => import("@/components/protocols/vlan/vlan-visualizer").then((m) => m.VlanVisualizer), { loading });
+const MplsVisualizer = dynamic(() => import("@/components/protocols/mpls/mpls-visualizer").then((m) => m.MplsVisualizer), { loading });
+const IcmpVisualizer = dynamic(() => import("@/components/protocols/icmp/icmp-visualizer").then((m) => m.IcmpVisualizer), { loading });
+const RipVisualizer = dynamic(() => import("@/components/protocols/rip/rip-visualizer").then((m) => m.RipVisualizer), { loading });
+const IsisVisualizer = dynamic(() => import("@/components/protocols/isis/isis-visualizer").then((m) => m.IsisVisualizer), { loading });
+const TlsVisualizer = dynamic(() => import("@/components/protocols/tls/tls-visualizer").then((m) => m.TlsVisualizer), { loading });
+const QuicVisualizer = dynamic(() => import("@/components/protocols/quic/quic-visualizer").then((m) => m.QuicVisualizer), { loading });
 
 function VisualizerContent() {
   const searchParams = useSearchParams();
@@ -42,6 +46,9 @@ function VisualizerContent() {
     const param = searchParams.get("protocol") ?? "tcp";
     loadProtocol(param);
   }, [searchParams, loadProtocol]);
+
+  // The simulation engine is a module-level singleton; stop its timer when leaving the page.
+  useEffect(() => () => useSimulationStore.getState().pause(), []);
 
   if (protocolId === "ospf") {
     return (
