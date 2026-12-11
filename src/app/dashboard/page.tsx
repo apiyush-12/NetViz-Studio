@@ -10,14 +10,14 @@ import { getAllProtocols } from "@/features/protocols/registry";
 import { PROTOCOL_CATEGORIES } from "@/lib/constants";
 import { platformStats } from "@/data/protocol-catalog";
 import { labRegistry } from "@/features/labs/lab-registry";
-import { loadAllLabProgress } from "@/features/labs/lab-persistence";
+import { useAllLabProgress } from "@/hooks/use-lab-progress";
 import { useState } from "react";
 
 export default function DashboardPage() {
   const [search, setSearch] = useState("");
   const protocols = getAllProtocols();
   const allLabs = labRegistry.getAllLabs();
-  const allProgress = loadAllLabProgress();
+  const allProgress = useAllLabProgress();
 
   const q = search.trim().toLowerCase();
 

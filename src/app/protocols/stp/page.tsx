@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { StpVisualizer } from "@/components/protocols/stp/stp-visualizer";
 
 export const metadata: Metadata = {
-  title: "STP Visualizer | Network Simulation Studio",
+  title: "STP Visualizer",
   description:
     "Interactive simulation of Spanning Tree Protocol (IEEE 802.1D / RSTP 802.1w), loop prevention, Root Bridge election, and rapid convergence.",
 };

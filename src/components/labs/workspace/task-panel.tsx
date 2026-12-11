@@ -1,24 +1,46 @@
 "use client";
 
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useLabStore } from "@/features/labs/lab-store";
 import { Button, Badge, Input, Label, ScrollArea } from "@/components/ui";
 import { CheckCircle2, XCircle, Lightbulb, ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function TaskPanel() {
-  const { currentLab, progress, activeTaskId, setActiveTask, validateTask, revealNextHint, revealedHintLevels } =
-    useLabStore();
+  // Select only what this panel renders. `progress` is replaced every timer tick,
+  // but `completedTaskIds` keeps its reference, so the panel no longer re-renders each second.
+  const {
+    currentLab,
+    completedTaskIds,
+    activeTaskId,
+    setActiveTask,
+    validateTask,
+    revealNextHint,
+    revealedHintLevels,
+    taskValidationResults,
+  } = useLabStore(
+    useShallow((s) => ({
+      currentLab: s.currentLab,
+      completedTaskIds: s.progress?.completedTaskIds,
+      activeTaskId: s.activeTaskId,
+      setActiveTask: s.setActiveTask,
+      validateTask: s.validateTask,
+      revealNextHint: s.revealNextHint,
+      revealedHintLevels: s.revealedHintLevels,
+      taskValidationResults: s.taskValidationResults,
+    })),
+  );
 
   const [userInputs, setUserInputs] = useState<Record<string, string>>({});
 
-  if (!currentLab || !progress) return null;
+  if (!currentLab || !completedTaskIds) return null;
 
   const activeTask = currentLab.tasks.find((t) => t.id === activeTaskId) || currentLab.tasks[0];
   if (!activeTask) return null;
 
-  const isCompleted = progress.completedTaskIds.includes(activeTask.id);
-  const result = useLabStore.getState().taskValidationResults[activeTask.id];
+  const isCompleted = completedTaskIds.includes(activeTask.id);
+  const result = taskValidationResults[activeTask.id];
   const revealedLevel = revealedHintLevels[activeTask.id] || 0;
 
   const handleCheckAnswer = () => {
@@ -33,7 +55,7 @@ export function TaskPanel() {
         <h3 className="font-semibold text-xs text-foreground uppercase tracking-wider">Tasks Overview</h3>
         <div className="flex flex-wrap gap-1">
           {currentLab.tasks.map((task, index) => {
-            const completed = progress.completedTaskIds.includes(task.id);
+            const completed = completedTaskIds.includes(task.id);
             const active = task.id === activeTask.id;
 
             return (

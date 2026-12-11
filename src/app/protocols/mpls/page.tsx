@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { MplsVisualizer } from "@/components/protocols/mpls/mpls-visualizer";
 
 export const metadata: Metadata = {
-  title: "MPLS Visualizer | Network Simulation Studio",
+  title: "MPLS Visualizer",
   description:
     "Interactive simulation of Multiprotocol Label Switching (RFC 3031 / RFC 3032), 32-bit shim header inspector, Penultimate Hop Popping (PHP), BGP/MPLS L3VPN two-label stacking, and Fast Reroute (FRR).",
 };

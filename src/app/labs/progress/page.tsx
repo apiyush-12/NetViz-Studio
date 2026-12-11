@@ -3,13 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { AppHeader } from "@/components/layout/app-sidebar";
-import { loadAllLabProgress } from "@/features/labs/lab-persistence";
+import { useAllLabProgress } from "@/hooks/use-lab-progress";
 import { labRegistry } from "@/features/labs/lab-registry";
 import { Card, CardContent, Badge, Button } from "@/components/ui";
 import { Award, ArrowLeft } from "lucide-react";
 
 export default function LabProgressPage() {
-  const allProgress = loadAllLabProgress();
+  const allProgress = useAllLabProgress();
   const attemptsList = Object.values(allProgress);
 
   return (

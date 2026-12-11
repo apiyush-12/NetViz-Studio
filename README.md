@@ -8,23 +8,21 @@
 
 ---
 
-## Table of Contents
+## Table of contents
 
 - [Overview](#overview)
-- [Current Status](#current-status)
 - [Features](#features)
-- [Technology Stack](#technology-stack)
+- [Technology stack](#technology-stack)
 - [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Available Scripts](#available-scripts)
-- [Using the Platform](#using-the-platform)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Environment variables](#environment-variables)
+- [Available scripts](#available-scripts)
 - [Authentication](#authentication)
-- [Protocol Module Architecture](#protocol-module-architecture)
+- [Protocol module architecture](#protocol-module-architecture)
 - [Testing](#testing)
 - [Roadmap](#roadmap)
-- [Educational Scope](#educational-scope)
+- [Educational scope](#educational-scope)
 - [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
@@ -34,414 +32,171 @@
 
 ## Overview
 
-**NetViz Studio** is a browser-based network visualization platform designed to make networking concepts easier to understand through interactive simulations.
+**NetViz Studio** is a browser-based network visualization platform that makes networking concepts easier to understand through interactive simulations.
 
-Instead of learning only from static diagrams, users can observe packets moving between devices, inspect protocol fields, pause and replay events, introduce failures, configure network settings, and understand why each networking decision occurs.
+Instead of learning only from static diagrams, users can watch packets move between devices, inspect protocol fields, pause and replay events, inject failures, configure network settings, and understand why each networking decision occurs.
 
-The platform is designed for:
+It is designed for:
 
 - Networking and computer-science students
 - CCNA and certification learners
 - Developers learning networking fundamentals
 - Instructors demonstrating protocol behavior
 - IT professionals revising core networking concepts
-- Beginners who prefer visual and hands-on learning
-
----
-
-## Current Status
-
-The project is under active development.
-
-| Module | Status |
-|---|---|
-| Authentication | Available |
-| TCP Visualizer | Available |
-| UDP Visualizer | Available |
-| Shared Simulation Controls | Available / evolving |
-| Packet Flow Animation | Available / evolving |
-| CIDR and Subnetting Studio | Available |
-| Topology Builder | In progress |
-| Interactive Labs | Available |
-| ARP | Planned |
-| ICMP | Planned |
-| DHCP | Planned |
-| DNS | Planned |
-| OSPF | Planned |
-| BGP | Planned |
-| VLAN and STP | Planned |
-| IPv6 and NDP | Planned |
-
-> Update this table whenever a module becomes production-ready.
 
 ---
 
 ## Features
 
-### Protocol Visualization
+### Protocol visualizers
 
-Explore networking protocols through step-by-step animations and structured events.
+Every visualizer is driven by a deterministic simulation engine and includes a configuration panel, animated topology, event timeline, packet/header inspector, and step-by-step explanations.
 
-Currently available:
+| Layer / area | Protocols |
+|---|---|
+| Transport | TCP, UDP, QUIC |
+| Network | IPv4 (incl. fragmentation), IPv6 (incl. extension headers), ICMP, NAT/PAT |
+| Data link | ARP, VLAN (802.1Q), STP |
+| Routing | RIP, OSPF, IS-IS, BGP, MPLS |
+| Application & security | DHCP, DNS, HTTP/HTTPS, TLS 1.2/1.3 |
 
-- TCP packet flow
-- TCP acknowledgements
-- TCP connection behavior
-- TCP packet-loss and retransmission concepts
-- UDP datagram flow
-- UDP packet-loss behavior
-- TCP and UDP comparison
+Side-by-side comparison modals cover TCP vs UDP, IPv4 vs IPv6, ARP vs NDP, RIP vs OSPF, OSPF vs BGP, IS-IS vs OSPF, STP vs RSTP, VLAN vs VXLAN, NAT vs PAT, HTTP vs HTTPS, TLS 1.2 vs 1.3, ICMPv4 vs ICMPv6, and MPLS vs traditional IP.
 
-Planned protocol modules include:
+### Simulation controls
 
-- ARP
-- ICMP
-- DHCP
-- DNS
-- HTTP and HTTPS
-- TLS
-- NAT and PAT
-- RIP
-- OSPF
-- BGP
-- Ethernet switching
-- VLAN
-- STP
-- IPv4 forwarding
-- IPv6 and Neighbor Discovery
+Play, pause, restart, step forward/back, adjustable speed, packet-loss configuration, event timeline, and packet selection with field-level inspection.
 
-### Simulation Controls
+### CIDR and subnetting studio
 
-- Play
-- Pause
-- Resume
-- Restart
-- Previous step
-- Next step
-- Adjustable simulation speed
-- Packet-loss configuration
-- Event timeline
-- Packet selection and inspection
-- Step-by-step explanations
+IPv4/CIDR validation, network/broadcast/usable range, subnet and wildcard masks, address classification, binary visualization, and subnet splitting.
 
-### CIDR and Subnetting
+### Topology builder
 
-The planned CIDR Studio will provide:
+Drag-and-drop hosts, switches, routers, servers, firewalls, and clouds; configure interfaces, addressing, and routes; validate the design; send traffic and observe forwarding through ARP, MAC tables, and longest-prefix-match routing; save, import, and export topologies.
 
-- IPv4 and CIDR validation
-- Network address
-- Broadcast address
-- First and last usable addresses
-- Total address count
-- Traditional usable-host count
-- Subnet mask
-- Wildcard mask
-- Network and host bits
-- Legacy IP class display
-- Binary representation
-- Subnet splitting
-- VLSM planning
-- Supernetting
-- Subnet-membership checking
+### Interactive labs
 
-### Network Topology Builder
+Guided and troubleshooting labs with automatic validation, fault injection, progressive hints, learning paths, saved progress, and a custom lab builder.
 
-The planned topology workspace will allow users to:
+### Learning guides
 
-- Drag and drop hosts, switches, routers, servers, and firewalls
-- Connect device interfaces
-- Assign IP and MAC addresses
-- Configure gateways and routes
-- Configure link cost, latency, bandwidth, and packet loss
-- Validate network configuration
-- Send ping, traceroute, TCP, UDP, DNS, and HTTP traffic
-- Observe packet paths through the actual topology
-- Save and reload topologies
-
-### Interactive Labs
-
-The planned Labs section will include:
-
-- Guided configuration labs
-- Protocol observation labs
-- Prediction exercises
-- Troubleshooting challenges
-- Automatic task validation
-- Progressive hints
-- Saved progress
-- Completion results
-- Learning paths
-- Beginner, intermediate, and advanced activities
-
-### Authentication and User Accounts
-
-Authenticated users can be supported with:
-
-- Secure registration and login
-- Session management
-- Saved topologies
-- Saved simulation presets
-- Lab progress
-- Learning history
-- User preferences
-- Recently opened modules
-- Personalized dashboard
+38 concept guides (routing, switching, addressing, transport, security, cloud networking, and more) with diagrams, comparisons, common mistakes, and key takeaways.
 
 ---
 
-## Technology Stack
+## Technology stack
 
-### Frontend
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- Lucide React
-- Framer Motion
-
-### Visualization
-
-- React Flow
-- SVG
-- Recharts
-
-### State and Validation
-
-- Zustand
-- React Hook Form
-- Zod
-- LocalStorage
-- JSON
-
-### Backend and Data
-
-- Node.js
-- Next.js server routes or REST APIs
-- PostgreSQL
-- Prisma ORM
-
-### Authentication
-
-Depending on the current implementation:
-
-- Session-based authentication
-- JWT
-- OAuth
-- bcrypt
-- Secure cookies
-
-### Testing and Quality
-
-- Vitest
-- React Testing Library
-- Playwright
-- ESLint
-- Prettier
-
-### Development and Deployment
-
-- npm
-- Git
-- GitHub
-- Docker
-- Vercel
-
-> Remove technologies that are not used in the actual repository.
+| Area | Technologies |
+|---|---|
+| Framework | Next.js 15 (App Router, Turbopack dev), React 19, TypeScript (strict) |
+| Styling & UI | Tailwind CSS v4, Lucide icons, Framer Motion, next-themes |
+| Visualization | React Flow (`@xyflow/react`), SVG |
+| State & validation | Zustand, Zod, `localStorage` persistence |
+| Simulation | Deterministic seeded randomness (`seedrandom`) |
+| Authentication | Clerk (`@clerk/nextjs`) with optional guest mode |
+| Testing & quality | Vitest, React Testing Library, Playwright, ESLint |
 
 ---
 
 ## Architecture
 
-NetViz Studio follows a modular architecture so that new protocols, labs, and visual tools can be added without rewriting the entire platform.
+NetViz Studio follows a modular architecture: protocol logic, simulation, topology, and lab validation are framework-agnostic TypeScript modules under `src/features/`, and UI components under `src/components/` only render their output.
 
 ```mermaid
 flowchart TD
-    UI[User Interface] --> STATE[Application State]
-    UI --> AUTH[Authentication]
-    UI --> SIM[Simulation Engine]
-    UI --> TOPO[Topology Engine]
-    UI --> LABS[Lab Engine]
-    UI --> CIDR[CIDR Utilities]
+    UI[UI components] --> SIM[Simulation engine]
+    UI --> TOPO[Topology store]
+    UI --> LABS[Lab engine]
+    UI --> CIDR[CIDR utilities]
 
-    SIM --> REGISTRY[Protocol Registry]
-    REGISTRY --> TCP[TCP Module]
-    REGISTRY --> UDP[UDP Module]
-    REGISTRY --> FUTURE[Future Protocol Modules]
+    SIM --> REGISTRY[Protocol registry]
+    REGISTRY --> MODULES[19 protocol modules]
 
-    TOPO --> FORWARD[Forwarding Engine]
-    TOPO --> VALIDATE[Validation Engine]
+    TOPO --> FORWARD[Forwarding engine<br/>ARP · switching · LPM]
+    TOPO --> VALIDATE[Topology validator]
 
-    LABS --> VALIDATE
-    LABS --> SIM
+    LABS --> LVALIDATE[Lab validation engine]
+    LABS --> FAULTS[Fault engine]
     LABS --> TOPO
 
-    AUTH --> API[Server/API Layer]
-    API --> DB[(PostgreSQL)]
+    MW[Middleware] --> CLERK[Clerk auth]
 ```
 
-### Architectural Principles
+Key principles:
 
 - Protocol logic is separated from UI components.
 - Packet animation is driven by simulation events.
-- CIDR calculations use tested utility functions.
+- Simulations are deterministic for a given seed and configuration.
 - Topology state is independent from visual rendering.
 - Lab validation reads real simulation and topology state.
-- Authentication reuses one centralized session system.
-- New protocols are registered through a common interface.
-- Educational simplifications are documented clearly.
+- New protocols are registered through a common `ProtocolModule` interface.
+- Educational simplifications are documented in [`docs/networking-assumptions.md`](docs/networking-assumptions.md).
+
+More detail: [`docs/architecture.md`](docs/architecture.md), [`docs/simulation-engine.md`](docs/simulation-engine.md).
 
 ---
 
-## Project Structure
-
-A recommended project structure is shown below. Adjust it to match the actual repository.
+## Project structure
 
 ```text
 netviz-studio/
-├── public/
-│   ├── icons/
-│   ├── illustrations/
-│   └── screenshots/
-│
-├── prisma/
-│   ├── schema.prisma
-│   └── migrations/
-│
+├── docs/                      # Architecture, simulation engine, module guide, assumptions
 ├── src/
-│   ├── app/
-│   │   ├── page.tsx
+│   ├── app/                   # Next.js App Router routes
+│   │   ├── page.tsx           # Public landing page
 │   │   ├── dashboard/
-│   │   ├── protocols/
-│   │   │   ├── page.tsx
-│   │   │   ├── tcp/
-│   │   │   ├── udp/
-│   │   │   └── [protocolId]/
+│   │   ├── protocols/         # Library + one route per protocol + [protocolId] (TCP/UDP)
 │   │   ├── cidr/
 │   │   ├── topology/
-│   │   ├── labs/
-│   │   ├── login/
-│   │   ├── register/
-│   │   ├── settings/
-│   │   └── api/
-│   │
-│   ├── components/
-│   │   ├── landing/
-│   │   ├── layout/
-│   │   ├── auth/
+│   │   ├── labs/              # Catalog, [labId], run, custom builder, progress
+│   │   ├── learn/             # Concept guides + [topicId]
+│   │   ├── visualizer/
+│   │   └── settings/
+│   ├── components/            # UI, grouped by feature (protocols/<id>, topology, labs, landing, ui…)
+│   ├── content/learn/         # Learning-guide content
+│   ├── data/                  # Catalogs: protocols, labs, devices, sample topologies
+│   ├── features/              # Framework-agnostic logic
+│   │   ├── protocols/<id>/    # *.module, *.simulator, *.schema, *.types, *.explanations…
+│   │   ├── protocols/registry.ts
 │   │   ├── simulation/
-│   │   ├── protocols/
-│   │   ├── topology/
-│   │   ├── cidr/
-│   │   ├── labs/
-│   │   └── ui/
-│   │
-│   ├── features/
-│   │   ├── simulation/
-│   │   ├── protocols/
-│   │   │   ├── tcp/
-│   │   │   ├── udp/
-│   │   │   └── registry.ts
 │   │   ├── topology/
 │   │   ├── forwarding/
 │   │   ├── addressing/
-│   │   ├── labs/
-│   │   └── auth/
-│   │
+│   │   ├── cidr/
+│   │   └── labs/
 │   ├── hooks/
 │   ├── lib/
-│   ├── stores/
-│   ├── data/
-│   ├── types/
-│   └── tests/
-│
-├── docs/
-│   ├── architecture.md
-│   ├── simulation-engine.md
-│   ├── protocol-module-guide.md
-│   ├── networking-assumptions.md
-│   └── contributing.md
-│
-├── .env.example
-├── .eslintrc.json
-├── .gitignore
+│   ├── middleware.ts          # Clerk route protection
+│   └── tests/                 # Vitest unit tests + Playwright e2e
+├── eslint.config.mjs
 ├── next.config.ts
-├── package.json
-├── postcss.config.js
-├── tailwind.config.ts
-├── tsconfig.json
-└── README.md
+├── playwright.config.ts
+├── vitest.config.ts
+└── package.json
 ```
 
 ---
 
-## Getting Started
+## Getting started
 
 ### Prerequisites
 
-Install the following before running the project:
-
-- Node.js 20 or later
+- Node.js 20.9 or later
 - npm 10 or later
-- Git
-- PostgreSQL, if database-backed features are enabled
 
-Optional:
-
-- Docker and Docker Compose
-- A configured OAuth application
-- Vercel CLI
-
-### 1. Clone the Repository
+### Setup
 
 ```bash
 git clone https://github.com/apiyush-12/NetViz-Studio
-cd netviz-studio
-```
-
-### 2. Install Dependencies
-
-```bash
+cd NetViz-Studio
 npm install
-```
-
-### 3. Create the Environment File
-
-```bash
-cp .env.example .env.local
-```
-
-Update `.env.local` with the values required by your authentication and database implementation.
-
-### 4. Prepare the Database
-
-When Prisma and PostgreSQL are enabled:
-
-```bash
-npx prisma generate
-npx prisma migrate dev
-```
-
-Optional database viewer:
-
-```bash
-npx prisma studio
-```
-
-### 5. Start the Development Server
-
-```bash
+cp .env.example .env.local   # then add your Clerk keys (optional)
 npm run dev
 ```
 
-Open:
+Open <http://localhost:3000>.
 
-```text
-http://localhost:3000
-```
-
-### 6. Create a Production Build
+### Production build
 
 ```bash
 npm run build
@@ -450,259 +205,94 @@ npm run start
 
 ---
 
-## Environment Variables
+## Environment variables
 
-The exact variables depend on the authentication provider and deployment setup.
-
-Example:
-
-```env
-# Application
-NEXT_PUBLIC_APP_NAME="NetViz Studio"
-NEXT_PUBLIC_APP_URL="http://localhost:3000"
-
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your_clerk_publishable_key_here
-CLERK_SECRET_KEY=sk_test_your_clerk_secret_key_here
-
-NEXT_PUBLIC_CLERK_SIGN_IN_URL=/settings
-NEXT_PUBLIC_CLERK_SIGN_UP_URL=/settings
-```
-
-Generate a secure secret using a trusted secret-generation method.
+| Variable | Required | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_APP_URL` | No | Public base URL used for metadata and Open Graph links. Defaults to `http://localhost:3000`. |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | For auth | Clerk publishable key (`pk_test_…` / `pk_live_…`). |
+| `CLERK_SECRET_KEY` | For auth | Clerk secret key (server only). |
+| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | No | Sign-in route. |
+| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | No | Sign-up route. |
 
 Never commit `.env.local`, production credentials, tokens, or private keys.
 
 ---
 
-## Available Scripts
-
-The script names may vary depending on the repository.
+## Available scripts
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the development server |
+| `npm run dev` | Start the development server (Turbopack) |
 | `npm run build` | Create a production build |
 | `npm run start` | Start the production server |
 | `npm run lint` | Run ESLint |
-| `npm run format` | Format files with Prettier |
 | `npm run typecheck` | Run TypeScript checks |
-| `npm run test` | Run unit tests |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Generate test coverage |
+| `npm run test` | Run unit tests (Vitest) |
+| `npm run test:watch` | Run unit tests in watch mode |
 | `npm run test:e2e` | Run Playwright end-to-end tests |
-| `npm run prisma:generate` | Generate Prisma Client |
-| `npm run prisma:migrate` | Apply development migrations |
-| `npm run prisma:studio` | Open Prisma Studio |
-
----
-
-## Using the Platform
-
-### Explore TCP
-
-1. Open the TCP visualizer.
-2. Configure packet count, delay, packet loss, and other supported options.
-3. Start the simulation.
-4. Observe packets and acknowledgements.
-5. Pause or move step by step.
-6. Select an event or packet to inspect its details.
-7. Restart the simulation with different settings.
-
-### Explore UDP
-
-1. Open the UDP visualizer.
-2. Configure datagram count and delivery conditions.
-3. Start the simulation.
-4. Observe connectionless delivery.
-5. Introduce packet loss.
-6. Compare the result with TCP behavior.
-
-### Compare TCP and UDP
-
-| TCP | UDP |
-|---|---|
-| Connection-oriented | Connectionless |
-| Uses sequence and acknowledgement behavior | No native acknowledgement |
-| Supports retransmission behavior | No native retransmission |
-| Higher protocol overhead | Lower protocol overhead |
-| Suitable for reliable delivery | Suitable for low-latency delivery |
-
-### Save Your Progress
-
-When authenticated:
-
-1. Log in or create an account.
-2. Open a supported simulation, topology, or lab.
-3. Use the Save action.
-4. Access saved content from the dashboard.
+| `npm run check` | Lint, typecheck, and unit-test in one step |
 
 ---
 
 ## Authentication
 
-The landing page and public tools can remain accessible without an account.
+Authentication is provided by [Clerk](https://clerk.com).
 
-Authentication should be required only for protected actions such as:
+- The landing page (`/`) is public; every other route is protected.
+- `src/middleware.ts` redirects unauthenticated requests to `/` with a `redirect_url` parameter.
+- `AuthGuard` (client) acts as a safety net and avoids flashing protected content.
 
-- Saving a topology
-- Saving a simulation preset
-- Resuming a lab
-- Tracking learning progress
-- Opening personalized history
-- Updating account settings
-
-### Recommended Authentication Flow
-
-```mermaid
-sequenceDiagram
-    participant U as User
-    participant A as Application
-    participant P as Auth Provider
-    participant D as Database
-
-    U->>A: Open protected action
-    A->>U: Request login
-    U->>P: Submit credentials or OAuth
-    P-->>A: Verified session
-    A->>D: Load user data
-    D-->>A: Saved progress and settings
-    A-->>U: Continue to intended destination
-```
-
-### Security Requirements
-
-- Hash passwords securely.
-- Use secure, HTTP-only cookies where applicable.
-- Validate all authentication input.
-- Protect private routes on the server.
-- Prevent open redirects.
-- Do not expose session tokens to client logs.
-- Rate-limit sensitive authentication actions.
-- Never store plain-text passwords.
+**Guest mode:** if the Clerk keys are missing or still set to the placeholder values from `.env.example`, middleware is bypassed and protected pages display a "setup required" notice instead of crashing. This lets you explore the landing page and codebase without a Clerk account.
 
 ---
 
-## Protocol Module Architecture
+## Protocol module architecture
 
-Each protocol should be implemented as an independent module.
+Each protocol is an independent module under `src/features/protocols/<id>/` implementing the shared `ProtocolModule` interface (`src/features/protocols/shared/protocol-types.ts`) and registered in `src/features/protocols/registry.ts`.
 
-Example interface:
-
-```ts
-interface ProtocolModule<TConfig = unknown> {
-  id: string;
-  name: string;
-  shortName: string;
-  category: string;
-  layer: string;
-  summary: string;
-  learningObjectives: string[];
-  defaultConfiguration: TConfig;
-  generateSimulation: (
-    configuration: TConfig
-  ) => SimulationEvent[];
-}
-```
-
-Example registry:
-
-```ts
-import { tcpProtocolModule } from "./tcp/tcp.module";
-import { udpProtocolModule } from "./udp/udp.module";
-
-export const protocolRegistry = {
-  tcp: tcpProtocolModule,
-  udp: udpProtocolModule,
-};
-```
-
-### Adding a New Protocol
-
-1. Create a new folder in `src/features/protocols/`.
-2. Define protocol-specific types.
-3. Add a validated configuration schema.
-4. Implement packet and event generation.
-5. Add explanations and learning objectives.
-6. Add protocol-specific UI components.
-7. Register the module in the protocol registry.
-8. Add tests.
-9. Document educational simplifications.
-
-Suggested module files:
+Typical module layout:
 
 ```text
 src/features/protocols/arp/
-├── arp.module.ts
+├── arp.module.ts         # ProtocolModule definition (metadata, defaults, generateSimulation)
 ├── arp.types.ts
-├── arp.schema.ts
+├── arp.schema.ts         # Zod configuration schema
 ├── arp.defaults.ts
-├── arp.simulator.ts
-├── arp.packet-builder.ts
+├── arp.simulator.ts      # Event generation
+├── arp-engine.ts         # Protocol state machine
+├── arp.events.ts
 ├── arp.explanations.ts
-└── arp.test.ts
+├── arp.validators.ts
+└── index.ts
 ```
+
+### Adding a new protocol
+
+1. Create a folder in `src/features/protocols/`.
+2. Define types and a Zod configuration schema.
+3. Implement the simulator (deterministic event generation).
+4. Add explanations and learning objectives.
+5. Register the module in `registry.ts`.
+6. Add UI components under `src/components/protocols/<id>/` and a route under `src/app/protocols/<id>/`.
+7. Add tests under `src/tests/protocols/<id>/`.
+8. Document simplifications in `docs/networking-assumptions.md`.
+
+See [`docs/protocol-module-guide.md`](docs/protocol-module-guide.md) for the full guide.
 
 ---
 
 ## Testing
 
-### Unit Tests
-
-Use unit tests for:
-
-- CIDR calculations
-- IP address parsing
-- Packet generation
-- Protocol event ordering
-- TCP and UDP state behavior
-- Route selection
-- Topology validation
-- Lab validators
-- Authentication utilities
-
-Run:
-
 ```bash
-npm run test
+npm run test       # unit tests: CIDR, parsers, simulators, forwarding/switching, validators
+npm run test:e2e   # Playwright critical flows (starts the dev server automatically)
 ```
 
-### Component Tests
-
-Use React Testing Library for:
-
-- Forms
-- Protocol controls
-- Packet inspector
-- Timeline interactions
-- Authentication states
-- Lab tasks
-- Topology configuration panels
-
-### End-to-End Tests
-
-Use Playwright for:
-
-- Registration and login
-- TCP simulation
-- UDP simulation
-- Packet-loss scenarios
-- CIDR calculation
-- Topology save and load
-- Lab progress
-- Authentication redirects
-
-Run:
+Before opening a pull request:
 
 ```bash
-npm run test:e2e
-```
-
-### Recommended Quality Check
-
-```bash
-npm run lint
-npm run typecheck
-npm run test
+npm run check
 npm run build
 ```
 
@@ -710,217 +300,69 @@ npm run build
 
 ## Roadmap
 
-### Phase 1 — Core Platform
+### Delivered
 
-- [x] Authentication
-- [x] TCP visualization
-- [x] UDP visualization
-- [ ] Shared packet inspector
-- [ ] Improved event timeline
-- [ ] Simulation presets
-- [ ] Responsive refinements
+- [x] Authentication (Clerk) with guest-mode fallback
+- [x] Protocol visualizers: TCP, UDP, QUIC, IPv4, IPv6, ICMP, NAT/PAT, ARP, VLAN, STP, RIP, OSPF, IS-IS, BGP, MPLS, DHCP, DNS, HTTP/HTTPS, TLS
+- [x] CIDR calculator with binary visualization and subnet splitting
+- [x] Topology builder with validation, forwarding, import/export
+- [x] Guided and troubleshooting labs with automatic validation and fault injection
+- [x] Learning guides
 
-### Phase 2 — Addressing and Core Network Behavior
+### Next
 
-- [ ] CIDR calculator
-- [ ] Binary subnet visualization
-- [ ] Subnet splitting
-- [ ] VLSM
-- [ ] ARP
-- [ ] ICMP
-- [ ] IPv4 forwarding
-
-### Phase 3 — Network Services
-
-- [ ] DHCP
-- [ ] DNS
-- [ ] HTTP
-- [ ] HTTPS and simplified TLS
-- [ ] NAT and PAT
-- [ ] Firewall rules
-
-### Phase 4 — Topology Builder
-
-- [ ] Drag-and-drop devices
-- [ ] Interface configuration
-- [ ] Link configuration
-- [ ] Static routes
-- [ ] Packet path calculation
-- [ ] Failure injection
-- [ ] Import and export
-
-### Phase 5 — Routing and Switching
-
-- [ ] Ethernet switching
-- [ ] VLAN
-- [ ] STP
-- [ ] RIP
-- [ ] OSPF
-- [ ] BGP
-
-### Phase 6 — Labs and Learning
-
-- [ ] Guided labs
-- [ ] Prediction exercises
-- [ ] Troubleshooting labs
-- [ ] Automatic validation
-- [ ] Progressive hints
-- [ ] Progress analytics
-- [ ] Custom lab authoring
-
-### Future Ideas
-
-- [ ] IPv6 and Neighbor Discovery
-- [ ] QUIC
-- [ ] MPLS
-- [ ] GRE
-- [ ] IPsec
-- [ ] SNMP
-- [ ] NTP
-- [ ] SSH
-- [ ] Collaborative simulations
-- [ ] Instructor-led sessions
+- [ ] VLSM planning and supernetting
+- [ ] Simulation presets and shareable simulation links
+- [ ] Server-side persistence for topologies and lab progress
+- [ ] GRE, IPsec, SNMP, NTP, SSH modules
 - [ ] Packet-capture import
-- [ ] Shareable simulation links
+- [ ] Collaborative / instructor-led sessions
 
 ---
 
-## Educational Scope
+## Educational scope
 
-NetViz Studio is primarily an educational visualization and simulation platform.
+NetViz Studio is an educational visualization and simulation platform. It is not a replacement for physical equipment, vendor emulators, production packet-capture tools, or RFC conformance suites.
 
-It is not intended to replace:
-
-- Physical networking equipment
-- Full vendor-specific network emulators
-- Production packet-capture tools
-- Enterprise network-management systems
-- RFC conformance test suites
-
-Some protocol behavior may be simplified to make it easier to understand. Every simplified module should document:
-
-- What is accurately represented
-- What is simplified
-- What is intentionally omitted
-- Which behaviors may vary by operating system or vendor
-
-Important examples:
+Some protocol behavior is simplified for clarity. Notable examples:
 
 - UDP does not provide native acknowledgements or retransmission.
-- ARP is used for IPv4 address resolution on a local Layer 2 network.
-- IPv6 uses Neighbor Discovery rather than ARP.
+- ARP is used for IPv4 address resolution on a local Layer 2 network; IPv6 uses Neighbor Discovery.
 - Classful addressing is a legacy concept; modern subnetting uses CIDR.
-- OSPF and BGP educational models may omit advanced implementation details.
+- OSPF, IS-IS, and BGP models omit advanced implementation details.
 - Packet timing in the visualizer is illustrative rather than hardware-accurate.
 
 ---
 
 ## Contributing
 
-Contributions are welcome.
-
-### Contribution Workflow
-
-1. Fork the repository.
-2. Create a feature branch.
-
-```bash
-git checkout -b feature/arp-visualizer
-```
-
-3. Make focused changes.
-4. Add or update tests.
-5. Run quality checks.
-
-```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-```
-
-6. Commit your changes.
-
-```bash
-git commit -m "feat: add ARP cache-miss simulation"
-```
-
-7. Push the branch.
-
-```bash
-git push origin feature/arp-visualizer
-```
-
-8. Open a pull request.
-
-### Commit Convention
-
-Recommended examples:
-
-```text
-feat: add UDP packet-loss control
-fix: correct TCP acknowledgement sequence
-docs: update protocol module guide
-test: add CIDR edge-case coverage
-refactor: separate packet animation from protocol logic
-chore: update dependencies
-```
-
-### Pull Request Expectations
-
-- Explain the problem and solution.
-- Keep changes focused.
-- Include screenshots for UI changes.
-- Include tests for networking logic.
-- Document educational simplifications.
-- Avoid mixing unrelated refactors with feature work.
+1. Fork the repository and create a feature branch (`git checkout -b feature/my-change`).
+2. Make focused changes with tests for any networking logic.
+3. Run `npm run check` and `npm run build`.
+4. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
+5. Open a pull request explaining the problem and solution; include screenshots for UI changes.
 
 ---
 
 ## Security
 
-Please do not publicly disclose security vulnerabilities through regular issues.
-
-Report sensitive problems privately to the project maintainer.
-
-Include:
-
-- A clear description
-- Reproduction steps
-- Potential impact
-- Suggested remediation, when available
-
-Never include:
-
-- Real passwords
-- Access tokens
-- Private keys
-- Production database credentials
-- Private user data
+Please do not disclose security vulnerabilities through public issues. Report them privately to the maintainer with a description, reproduction steps, and potential impact. Never include real credentials or private user data in reports.
 
 ---
 
 ## License
 
-Add the selected license before public distribution.
-
-Example:
-
-```text
-MIT License
-```
-
-Replace this section with the complete license notice or link to the `LICENSE` file.
+No license has been selected yet. Until a `LICENSE` file is added, all rights are reserved by the author.
 
 ---
 
 ## Contact
 
 **Project:** NetViz Studio  
-**Maintainer:** `Piyush Kumar`  
-**Repository:** `https://github.com/apiyush-12/NetViz-Studio`  
-**Demo:** `netviz.piyussh.dev`  
-**Email:** `apiyushkumar2000@gmail.com`
+**Maintainer:** Piyush Kumar  
+**Repository:** <https://github.com/apiyush-12/NetViz-Studio>  
+**Demo:** <https://netviz.piyussh.dev>  
+**Email:** apiyushkumar2000@gmail.com
 
 ---
 

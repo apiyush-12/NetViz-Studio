@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { OspfVisualizer } from "@/components/protocols/ospf/ospf-visualizer";
 
 export const metadata: Metadata = {
-  title: "OSPF Visualizer | Network Simulation Studio",
+  title: "OSPF Visualizer",
   description: "Interactive simulation of Open Shortest Path First Dijkstra SPF algorithm, link-state advertisements, and area hierarchy.",
 };
 

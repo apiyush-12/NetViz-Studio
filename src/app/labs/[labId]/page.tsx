@@ -4,7 +4,7 @@ import React, { use } from "react";
 import Link from "next/link";
 import { AppHeader } from "@/components/layout/app-sidebar";
 import { labRegistry } from "@/features/labs/lab-registry";
-import { getLabProgress } from "@/features/labs/lab-persistence";
+import { useAllLabProgress } from "@/hooks/use-lab-progress";
 import { Card, CardContent, Badge, Button } from "@/components/ui";
 import { Clock, CheckCircle2, Play, Zap, ArrowLeft, BookOpen, Sparkles } from "lucide-react";
 
@@ -15,6 +15,7 @@ interface LabDetailPageProps {
 export default function LabDetailPage({ params }: LabDetailPageProps) {
   const { labId } = use(params);
   const lab = labRegistry.getLab(labId);
+  const allProgress = useAllLabProgress();
 
   if (!lab) {
     return (
@@ -30,7 +31,7 @@ export default function LabDetailPage({ params }: LabDetailPageProps) {
     );
   }
 
-  const progress = getLabProgress(lab.id);
+  const progress = allProgress[lab.id];
   const isCompleted = progress?.status === "completed";
   const isInProgress = progress?.status === "in-progress";
 

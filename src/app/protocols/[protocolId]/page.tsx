@@ -15,23 +15,17 @@ import { getProtocol } from "@/features/protocols/registry";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { Tabs, Badge } from "@/components/ui";
 import Link from "next/link";
-import { OspfVisualizer } from "@/components/protocols/ospf/ospf-visualizer";
-import { BgpVisualizer } from "@/components/protocols/bgp/bgp-visualizer";
-import { DhcpVisualizer } from "@/components/protocols/dhcp/dhcp-visualizer";
-import { DnsVisualizer } from "@/components/protocols/dns/dns-visualizer";
-import { HttpVisualizer } from "@/components/protocols/http/http-visualizer";
-import { NatVisualizer } from "@/components/protocols/nat/nat-visualizer";
-import { Ipv4Visualizer } from "@/components/protocols/ipv4/ipv4-visualizer";
-import { Ipv6Visualizer } from "@/components/protocols/ipv6/ipv6-visualizer";
-import { StpVisualizer } from "@/components/protocols/stp/stp-visualizer";
-import { ArpVisualizer } from "@/components/protocols/arp/arp-visualizer";
-import { VlanVisualizer } from "@/components/protocols/vlan/vlan-visualizer";
-import { MplsVisualizer } from "@/components/protocols/mpls/mpls-visualizer";
-import { IcmpVisualizer } from "@/components/protocols/icmp/icmp-visualizer";
-import { RipVisualizer } from "@/components/protocols/rip/rip-visualizer";
-import { IsisVisualizer } from "@/components/protocols/isis/isis-visualizer";
-import { TlsVisualizer } from "@/components/protocols/tls/tls-visualizer";
-import { QuicVisualizer } from "@/components/protocols/quic/quic-visualizer";
+import dynamic from "next/dynamic";
+
+/*
+ * Protocols with a dedicated folder (src/app/protocols/<id>/) take precedence over
+ * this dynamic route, so only TCP, UDP (generic layout below) and QUIC land here.
+ * QUIC is code-split so the TCP/UDP pages don't ship its visualizer.
+ */
+const QuicVisualizer = dynamic(
+  () => import("@/components/protocols/quic/quic-visualizer").then((m) => m.QuicVisualizer),
+  { loading: () => <div className="p-6 text-muted-foreground">Loading QUIC visualizer…</div> },
+);
 
 function ProtocolDetailContent() {
   const params = useParams();
@@ -48,6 +42,9 @@ function ProtocolDetailContent() {
     }
   }, [protocolId, loadProtocol, protocol?.status]);
 
+  // The simulation engine is a module-level singleton; stop its timer when leaving the page.
+  useEffect(() => () => useSimulationStore.getState().pause(), []);
+
   if (!protocol) {
     return <div className="p-6">Protocol not found.</div>;
   }
@@ -63,70 +60,6 @@ function ProtocolDetailContent() {
         </Link>
       </div>
     );
-  }
-
-  if (protocolId === "ospf") {
-    return <OspfVisualizer />;
-  }
-
-  if (protocolId === "bgp") {
-    return <BgpVisualizer />;
-  }
-
-  if (protocolId === "dhcp") {
-    return <DhcpVisualizer />;
-  }
-
-  if (protocolId === "dns") {
-    return <DnsVisualizer />;
-  }
-
-  if (protocolId === "http" || protocolId === "https") {
-    return <HttpVisualizer />;
-  }
-
-  if (protocolId === "nat") {
-    return <NatVisualizer />;
-  }
-
-  if (protocolId === "ipv4") {
-    return <Ipv4Visualizer />;
-  }
-
-  if (protocolId === "ipv6") {
-    return <Ipv6Visualizer />;
-  }
-
-  if (protocolId === "stp") {
-    return <StpVisualizer />;
-  }
-
-  if (protocolId === "arp") {
-    return <ArpVisualizer />;
-  }
-
-  if (protocolId === "vlan") {
-    return <VlanVisualizer />;
-  }
-
-  if (protocolId === "mpls") {
-    return <MplsVisualizer />;
-  }
-
-  if (protocolId === "icmp") {
-    return <IcmpVisualizer />;
-  }
-
-  if (protocolId === "rip") {
-    return <RipVisualizer />;
-  }
-
-  if (protocolId === "isis") {
-    return <IsisVisualizer />;
-  }
-
-  if (protocolId === "tls") {
-    return <TlsVisualizer />;
   }
 
   if (protocolId === "quic") {

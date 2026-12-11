@@ -4,14 +4,9 @@ import React, { useState, useEffect, useMemo } from "react";
 import {
   ShieldCheck,
   ShieldAlert,
-  Zap,
   Lock,
-  Clock,
   Sparkles,
-  Layers,
-  FileCheck2,
   KeyRound,
-  RotateCcw,
 } from "lucide-react";
 import { Badge, Tabs, Button } from "@/components/ui";
 import { SimulationControls } from "@/components/simulation/simulation-controls";

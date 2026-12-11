@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { RipVisualizer } from "@/components/protocols/rip/rip-visualizer";
 
 export const metadata: Metadata = {
-  title: "RIP Visualizer | Network Simulation Studio",
+  title: "RIP Visualizer",
   description:
     "Interactive simulation of Routing Information Protocol (RFC 1058 / RFC 2453), Bellman-Ford distance-vector updates, Split Horizon, Poison Reverse, Count-to-Infinity loop visualizer, and routing tables.",
 };

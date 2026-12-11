@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { VlanVisualizer } from "@/components/protocols/vlan/vlan-visualizer";
 
 export const metadata: Metadata = {
-  title: "VLAN Visualizer | Network Simulation Studio",
+  title: "VLAN Visualizer",
   description:
     "Interactive simulation of Virtual Local Area Networks (IEEE 802.1Q), 4-byte frame tag inspector, broadcast domain isolation, access vs trunk ports, Router-on-a-Stick (ROAS), and Layer 3 Switch SVIs.",
 };

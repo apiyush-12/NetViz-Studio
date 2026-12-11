@@ -4,7 +4,7 @@ import { AppHeader } from "@/components/layout/app-sidebar";
 import { Ipv4Visualizer } from "@/components/protocols/ipv4/ipv4-visualizer";
 
 export const metadata: Metadata = {
-  title: "IPv4 Visualizer | Network Simulation Studio",
+  title: "IPv4 Visualizer",
   description: "Interactive simulation of Internet Protocol version 4 (IPv4), 20-byte fixed header bitfields, in-flight MTU fragmentation, TTL decrement, and CIDR routing.",
 };
 

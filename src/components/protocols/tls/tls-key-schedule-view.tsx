@@ -3,10 +3,8 @@
 import React, { useState } from "react";
 import {
   KeyRound,
-  ShieldCheck,
   Lock,
   ArrowDown,
-  Layers,
   Sparkles,
   Info,
   Check,
