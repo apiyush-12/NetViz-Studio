@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { runForwardingSimulation } from "@/features/forwarding/forwarding-engine";
 import { ScrollArea } from "@/components/ui";
 import { Terminal } from "lucide-react";
 
 export function LabConsole() {
-  const { topology } = useTopologyStore();
+  const { topology } = useTopologyStore(
+    useShallow((s) => ({ topology: s.topology })),
+  );
   const [history, setHistory] = useState<Array<{ cmd: string; output: string }>>([
     { cmd: "", output: "NetViz Simulated CLI v1.0. Type 'help' for available commands (ping, ipconfig, show ip route, show arp, nslookup, curl)." },
   ]);

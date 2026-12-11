@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { Button, Badge } from "@/components/ui";
 import { AlertCircle, AlertTriangle, CheckCircle2, Wand2, X } from "lucide-react";
@@ -13,7 +14,9 @@ export function ValidationDrawer() {
     autoFixIssue,
     selectNode,
     selectLink,
-  } = useTopologyStore();
+  } = useTopologyStore(
+    useShallow((s) => ({ isValidationDrawerOpen: s.isValidationDrawerOpen, setValidationDrawerOpen: s.setValidationDrawerOpen, validationIssues: s.validationIssues, autoFixIssue: s.autoFixIssue, selectNode: s.selectNode, selectLink: s.selectLink })),
+  );
 
   if (!isValidationDrawerOpen) return null;
 

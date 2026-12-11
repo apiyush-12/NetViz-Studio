@@ -5,17 +5,14 @@ import { Copy, Check } from "lucide-react";
 import { calculateCidr, splitSubnet } from "@/features/cidr/cidr-calculator";
 import type { CidrResult } from "@/features/cidr/cidr-types";
 import { Button, Input, Label, Card, CardContent, CardHeader, CardTitle, Badge, Tabs } from "@/components/ui";
-import { copyToClipboard } from "@/lib/utils";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 
 const EXAMPLES = ["192.168.1.10/24", "10.0.0.1/8", "172.16.5.100/20", "192.168.1.0/31", "10.0.0.1/32"];
 
 function CopyButton({ value, label }: { value: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-  const handleCopy = async () => {
-    await copyToClipboard(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const { copiedKey, copy } = useCopyToClipboard();
+  const copied = copiedKey !== null;
+  const handleCopy = () => copy(value);
   return (
     <Button size="sm" variant="ghost" onClick={handleCopy} aria-label={`Copy ${label}`}>
       {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import {
   Terminal as TerminalIcon,
   Copy,
@@ -16,7 +17,8 @@ interface IcmpCliTerminalProps {
 
 export function IcmpCliTerminal({ lines, activeScenarioTitle }: IcmpCliTerminalProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [copied, setCopied] = React.useState(false);
+  const { copiedKey, copy } = useCopyToClipboard();
+  const copied = copiedKey !== null;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -26,9 +28,7 @@ export function IcmpCliTerminal({ lines, activeScenarioTitle }: IcmpCliTerminalP
 
   const handleCopy = () => {
     const text = lines.map((l) => l.text).join("\n");
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    copy(text);
   };
 
   const getLineColor = (type: IcmpCliLine["type"]) => {

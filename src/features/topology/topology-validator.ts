@@ -2,25 +2,7 @@ import {
   NetworkTopology,
   TopologyValidationIssue,
 } from "@/features/topology/topology-types";
-
-function isValidIpv4(ip: string): boolean {
-  const parts = ip.split(".");
-  if (parts.length !== 4) return false;
-  return parts.every((part) => {
-    const num = Number(part);
-    return !isNaN(num) && num >= 0 && num <= 255 && part === num.toString();
-  });
-}
-
-function ipToLong(ip: string): number {
-  return ip.split(".").reduce((acc, octet) => (acc << 8) + parseInt(octet, 10), 0) >>> 0;
-}
-
-function isSameSubnet(ip1: string, ip2: string, prefixLength: number): boolean {
-  if (!isValidIpv4(ip1) || !isValidIpv4(ip2)) return false;
-  const mask = ((0xffffffff << (32 - prefixLength)) >>> 0);
-  return (ipToLong(ip1) & mask) === (ipToLong(ip2) & mask);
-}
+import { isValidIpv4, isSameSubnetByPrefix as isSameSubnet } from "@/lib/ipv4";
 
 export function validateTopology(topology: NetworkTopology): TopologyValidationIssue[] {
   const issues: TopologyValidationIssue[] = [];

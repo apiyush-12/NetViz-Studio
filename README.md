@@ -296,6 +296,10 @@ npm run check
 npm run build
 ```
 
+### Continuous integration
+
+`.github/workflows/ci.yml` runs lint, typecheck, unit tests, and a production build on every pull request and on pushes to `main`.
+
 ---
 
 ## Roadmap

@@ -671,3 +671,25 @@ export function getLearningTopic(id: string): LearningTopic | undefined {
 export function getTopicsByCategory(category: LearningTopic["category"]) {
   return learningTopics.filter((t) => t.category === category);
 }
+
+/**
+ * Lightweight card/search shape. Server components map full topics to this so
+ * client bundles don't ship every guide's section content.
+ */
+export type LearningTopicSummary = Pick<
+  LearningTopic,
+  "id" | "category" | "readTime" | "title" | "subtitle" | "summary" | "keyTakeaways"
+> & { sectionCount: number };
+
+export function toTopicSummary(t: LearningTopic): LearningTopicSummary {
+  return {
+    id: t.id,
+    category: t.category,
+    readTime: t.readTime,
+    title: t.title,
+    subtitle: t.subtitle,
+    summary: t.summary,
+    keyTakeaways: t.keyTakeaways,
+    sectionCount: t.sections.length,
+  };
+}

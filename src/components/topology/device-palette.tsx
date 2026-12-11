@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { DEVICE_CATALOG } from "@/data/device-catalog";
 import { DeviceCategory, NetworkNodeType } from "@/features/topology/topology-types";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { Input } from "@/components/ui";
 import {
@@ -79,7 +80,9 @@ export function DevicePalette() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [collapsedCategories, setCollapsedCategories] = useState<Record<string, boolean>>({});
 
-  const { addNode, mode } = useTopologyStore();
+  const { addNode, mode } = useTopologyStore(
+    useShallow((s) => ({ addNode: s.addNode, mode: s.mode })),
+  );
 
   const toggleCategory = (catKey: string) => {
     setCollapsedCategories((prev) => ({ ...prev, [catKey]: !prev[catKey] }));

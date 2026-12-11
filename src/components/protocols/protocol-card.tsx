@@ -9,7 +9,14 @@ const statusBadge = {
   planned: { label: "Planned", variant: "outline" as const },
 };
 
-export function ProtocolCard({ protocol }: { protocol: ProtocolModule }) {
+/** Serializable subset of a protocol module — safe to pass from server to client components. */
+export type ProtocolSummary = Pick<ProtocolModule, "id" | "name" | "layer" | "summary" | "status" | "category">;
+
+export function toProtocolSummary(p: ProtocolModule): ProtocolSummary {
+  return { id: p.id, name: p.name, layer: p.layer, summary: p.summary, status: p.status, category: p.category };
+}
+
+export function ProtocolCard({ protocol }: { protocol: ProtocolSummary }) {
   const badge = statusBadge[protocol.status];
   const isAvailable = protocol.status !== "planned";
 

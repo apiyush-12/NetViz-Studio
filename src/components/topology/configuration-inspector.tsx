@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { Button, Input, Label, Tabs, Badge } from "@/components/ui";
 import { GeneralTab } from "./inspector/general-tab";
@@ -25,7 +26,9 @@ export function ConfigurationInspector() {
     copyNodeConfig,
     pasteNodeConfig,
     copiedNodeConfig,
-  } = useTopologyStore();
+  } = useTopologyStore(
+    useShallow((s) => ({ topology: s.topology, selectedNodeId: s.selectedNodeId, selectedLinkId: s.selectedLinkId, selectNode: s.selectNode, selectLink: s.selectLink, updateNode: s.updateNode, deleteNode: s.deleteNode, updateLink: s.updateLink, deleteLink: s.deleteLink, copyNodeConfig: s.copyNodeConfig, pasteNodeConfig: s.pasteNodeConfig, copiedNodeConfig: s.copiedNodeConfig })),
+  );
 
   const [activeTab, setActiveTab] = useState("general");
 

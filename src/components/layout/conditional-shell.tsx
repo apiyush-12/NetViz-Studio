@@ -44,7 +44,7 @@ interface ConditionalShellProps {
 export function ConditionalShell({ children }: ConditionalShellProps) {
   const pathname = usePathname();
   const isPublic = PUBLIC_ROUTES.some((r) =>
-    r === "/" ? pathname === "/" : pathname.startsWith(r)
+    r === "/" ? pathname === "/" : pathname === r || pathname.startsWith(`${r}/`)
   );
 
   // Landing page — full-width, no sidebar, no auth check
@@ -52,12 +52,12 @@ export function ConditionalShell({ children }: ConditionalShellProps) {
     return <>{children}</>;
   }
 
-  // App pages — sidebar (fixed) + auth protection + scrollable main
+  // App pages — sidebar stays mounted while auth resolves; only the content area is guarded
   return (
     <SidebarProvider>
-      <AuthGuard>
-        <AppShell>{children}</AppShell>
-      </AuthGuard>
+      <AppShell>
+        <AuthGuard>{children}</AuthGuard>
+      </AppShell>
     </SidebarProvider>
   );
 }

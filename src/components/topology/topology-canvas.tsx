@@ -16,6 +16,7 @@ import {
 import "@xyflow/react/dist/style.css";
 import { useTheme } from "next-themes";
 
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { HostNode } from "./nodes/host-node";
 import { RouterNode } from "./nodes/router-node";
@@ -81,7 +82,9 @@ function CanvasInner() {
     setTrafficSenderOpen,
     undo,
     redo,
-  } = useTopologyStore();
+  } = useTopologyStore(
+    useShallow((s) => ({ topology: s.topology, mode: s.mode, selectedNodeId: s.selectedNodeId, selectedLinkId: s.selectedLinkId, selectNode: s.selectNode, selectLink: s.selectLink, addNode: s.addNode, updateNodePosition: s.updateNodePosition, addLink: s.addLink, deleteNode: s.deleteNode, duplicateNode: s.duplicateNode, copyNodeConfig: s.copyNodeConfig, pasteNodeConfig: s.pasteNodeConfig, setTrafficSenderOpen: s.setTrafficSenderOpen, undo: s.undo, redo: s.redo })),
+  );
 
   const { theme, resolvedTheme } = useTheme();
   const reactFlowInstance = useReactFlow();

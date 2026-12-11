@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { CheckCircle2, AlertTriangle, XCircle, Clock, HardDrive, Copy, Check, ShieldCheck, ShieldAlert } from "lucide-react";
 import { Badge, Button, Tabs } from "@/components/ui";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,8 @@ interface HttpResponseViewerProps {
 
 export function HttpResponseViewer({ response }: HttpResponseViewerProps) {
   const [activeTab, setActiveTab] = useState("body");
-  const [copied, setCopied] = useState(false);
+  const { copiedKey, copy } = useCopyToClipboard();
+  const copied = copiedKey !== null;
 
   const getStatusColor = (code: number) => {
     if (code >= 200 && code < 300) return "text-emerald-400 border-emerald-500/40 bg-emerald-500/10";
@@ -31,9 +33,7 @@ export function HttpResponseViewer({ response }: HttpResponseViewerProps) {
 
   const handleCopy = () => {
     if (!response.body) return;
-    navigator.clipboard.writeText(response.body);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    copy(response.body);
   };
 
   return (
@@ -113,13 +113,21 @@ export function HttpResponseViewer({ response }: HttpResponseViewerProps) {
         {/* Tab 2: Rendered HTML / SVG Preview */}
         {activeTab === "preview" && (
           <div className="max-h-[220px] overflow-y-auto p-3 rounded-lg border border-border bg-background flex items-center justify-center min-h-[120px]">
+            {/* Simulated bodies can echo user input (e.g. the request path), so never inject them
+                into the page DOM: HTML renders in a script-less sandboxed iframe, SVG as an image. */}
             {response.contentType.includes("html") ? (
-              <div
-                className="prose prose-sm dark:prose-invert max-w-none w-full"
-                dangerouslySetInnerHTML={{ __html: response.body }}
+              <iframe
+                title="HTML response preview"
+                sandbox=""
+                srcDoc={response.body}
+                className="w-full min-h-[180px] rounded border-0 bg-white"
               />
             ) : response.contentType.includes("svg") ? (
-              <div dangerouslySetInnerHTML={{ __html: response.body }} />
+              // eslint-disable-next-line @next/next/no-img-element -- inline data URL, not an optimizable asset
+              <img
+                alt="SVG response preview"
+                src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(response.body)}`}
+              />
             ) : (
               <div className="text-center space-y-1">
                 <p className="text-xs text-muted-foreground">JSON Application Payload</p>

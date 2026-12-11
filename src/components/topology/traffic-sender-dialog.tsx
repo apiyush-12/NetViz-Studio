@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTopologyStore } from "@/features/topology/topology-store";
 import { SimulationScenario, PacketProtocol } from "@/features/topology/topology-types";
 import { Button, Input, Label } from "@/components/ui";
@@ -12,7 +13,9 @@ export function TrafficSenderDialog() {
     setTrafficSenderOpen,
     topology,
     startSimulationScenario,
-  } = useTopologyStore();
+  } = useTopologyStore(
+    useShallow((s) => ({ isTrafficSenderOpen: s.isTrafficSenderOpen, setTrafficSenderOpen: s.setTrafficSenderOpen, topology: s.topology, startSimulationScenario: s.startSimulationScenario })),
+  );
 
   const hostsAndServers = topology.nodes.filter(
     (n) => n.type !== "l2-switch" && n.type !== "access-point"
